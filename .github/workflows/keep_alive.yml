@@ -1,0 +1,14 @@
+name: Keep Render Alive
+
+on:
+  schedule:
+    # هر ۱۰ دقیقه اجرا میشه (دقیقه ۰، ۱۰، ۲۰، ۳۰...)
+    - cron: '*/10 * * * *'
+  workflow_dispatch: # این خط اجازه میده دستی هم اجراش کنی
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping FastAPI URL
+        run: curl -s https://fastapi-project-flyz.onrender.com > /dev/null
